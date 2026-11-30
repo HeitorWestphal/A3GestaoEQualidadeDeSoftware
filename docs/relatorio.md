@@ -44,18 +44,25 @@ O sistema foi desenvolvido em Java 21, com Maven, JUnit 5 e JaCoCo. O trabalho e
 Conteúdo em [plano-de-testes.md](plano-de-testes.md), seções 2.1 a 2.13. Antes da entrega, completar:
 
 - [x] 2.9: links dos testes de cada integrante (tabela do README). Atualizados depois das issues #21 a #25.
-- [ ] 2.10: cobertura final e resultado do quality gate (print do SonarCloud e do resumo do CI).
-- [ ] 2.12: tabela de problemas encontrados e corrigidos, a partir de [qualidade.md](qualidade.md), com análise antes e depois.
+- [x] 2.10: cobertura final (99,4%) e quality gate aprovado, na tabela "Resultado final" do plano de testes. Incluir print do SonarCloud e do resumo do CI.
+- [x] 2.12: problemas encontrados e corrigidos e tabela "Antes e depois" em [qualidade.md](qualidade.md).
 - [ ] Prints: execução do CI no GitHub Actions, relatório do JaCoCo, painel do SonarCloud, lista de issues fechadas.
 
 ## 3 Conclusão
 
-_Escrever no final do projeto._ Roteiro:
+Os objetivos do trabalho foram atingidos. O Sistema de Biblioteca implementa os seis requisitos funcionais previstos (cadastro de livros e leitores, consulta ao acervo, empréstimo, devolução com multa e relatórios de atraso e histórico) e as seis regras de negócio, e todo o fluxo pode ser executado pelo menu de console. A versão final tem **205 testes automatizados**, entre unitários, de integração e de fluxo completo pelo menu, e **99,4% de cobertura de linhas**, bem acima dos 75% exigidos. O **quality gate do SonarCloud foi aprovado** com nota A em confiabilidade, segurança e manutenibilidade, sem bugs, vulnerabilidades, code smells ou duplicações, e **todas as issues** do repositório foram resolvidas.
 
-- os objetivos foram atingidos? (cobertura alcançada, quality gate aprovado, issues resolvidas);
-- principais problemas encontrados pela análise estática e pelos testes, e como foram corrigidos;
-- lições aprendidas sobre testes automatizados, integração contínua e trabalho em equipe com Git;
-- trabalhos futuros (persistência em banco de dados, interface gráfica ou web, autenticação).
+A análise estática encontrou problemas que os testes sozinhos não mostravam. Na primeira análise, a confiabilidade estava com nota D por causa de dois bugs, e os dois estavam **nos próprios testes**: um comparava um objeto com ele mesmo e outro comparava objetos de tipos diferentes, então passavam sempre. A cobertura já era de 99%, o que mostra que **cobertura alta não garante testes úteis**. Mais tarde, o quality gate barrou um pull request do menu de console que tinha só 68,2% de cobertura no código novo, e o merge só aconteceu depois que os testes dos caminhos de erro foram escritos. Ao longo do projeto o código cresceu de 291 para 1.146 linhas, sem perder a nota A em nenhuma medida.
+
+Entre as lições aprendidas, destacam-se:
+
+- **Integração contínua desde o primeiro dia:** com testes e análise rodando em todo push e pull request, os problemas aparecem no momento em que são criados, quando ainda são baratos de corrigir.
+- **O quality gate precisa ser verificado de fato:** no início a análise rodava, mas o CI não conferia o resultado. Só depois de o pipeline passar a falhar com o gate reprovado ele virou um critério real.
+- **Testes como documentação:** escrever os critérios de aceitação antes do código e ligar cada um a um teste deixou claro o que cada parte do sistema deveria fazer.
+- **Trabalho em equipe com Git:** branches por funcionalidade, pull requests e Conventional Commits permitiram que seis pessoas trabalhassem em paralelo. Os conflitos no menu, onde todos mexiam, foram resolvidos com integrações pequenas e em sequência. O cuidado com segredos também foi um aprendizado: um token do SonarCloud exposto foi revogado e substituído por um segredo do repositório.
+- **Planejamento e dependências:** o empréstimo dependia do cadastro de leitor e atrasou cerca de duas semanas em relação ao cronograma. Mapear as dependências no início ajudou a reorganizar a ordem das entregas.
+
+Como trabalhos futuros, propõem-se a persistência dos dados em banco de dados (com testes de integração do repositório), uma interface web ou gráfica, autenticação do bibliotecário e notificação automática dos leitores com empréstimos próximos do vencimento.
 
 ## Referências
 
