@@ -1,8 +1,22 @@
 # Sistema de Biblioteca
 
 [![CI](https://github.com/HeitorWestphal/A3GestaoEQualidadeDeSoftware/actions/workflows/ci.yml/badge.svg)](https://github.com/HeitorWestphal/A3GestaoEQualidadeDeSoftware/actions/workflows/ci.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=HeitorWestphal_A3GestaoEQualidadeDeSoftware&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=HeitorWestphal_A3GestaoEQualidadeDeSoftware)
+[![Cobertura](https://sonarcloud.io/api/project_badges/measure?project=HeitorWestphal_A3GestaoEQualidadeDeSoftware&metric=coverage)](https://sonarcloud.io/summary/new_code?id=HeitorWestphal_A3GestaoEQualidadeDeSoftware)
 
 Projeto da **A3 – Gestão e Qualidade de Software** (UNISUL, prof. Jorge Werner) — **Tema 4: Sistema de Biblioteca**.
+
+## Resultados
+
+| Critério da A3 | Exigido | Obtido |
+|----------------|---------|--------|
+| Cobertura de código | ≥ 75% | **99,4%** |
+| Quality gate (SonarCloud) | Aprovado | ✅ Aprovado, notas **A** em confiabilidade, segurança e manutenibilidade |
+| Problemas na análise estática | — | 0 bugs, 0 vulnerabilidades, 0 code smells, 0% de duplicação |
+| Testes automatizados | — | 205 testes (unitários, integração e fluxo completo pelo menu), todos passando no CI |
+| Issues | Todas resolvidas | ✅ Nenhuma aberta |
+
+Evolução das métricas e problemas corrigidos: [docs/qualidade.md](docs/qualidade.md). Plano de testes: [docs/plano-de-testes.md](docs/plano-de-testes.md).
 
 ## Integrantes
 
@@ -39,9 +53,9 @@ Bibliotecas pequenas (escolares, comunitárias, de empresas) costumam controlar 
 ## Usuários / atores
 
 - **Bibliotecário** — cadastra livros e leitores, registra empréstimos e devoluções.
-- **Leitor** — consulta o acervo e a disponibilidade dos livros.
+- **Leitor** — é atendido pelo bibliotecário, que consulta para ele o acervo, a disponibilidade dos livros e o histórico de empréstimos.
 
-## Tecnologias previstas
+## Tecnologias utilizadas
 
 | Finalidade | Ferramenta |
 |------------|-----------|
@@ -56,7 +70,7 @@ Bibliotecas pequenas (escolares, comunitárias, de empresas) costumam controlar 
 ## Requisitos funcionais
 
 - **RF01 – Cadastrar livro:** registrar título, autor, ISBN, ano e quantidade de exemplares.
-- **RF02 – Cadastrar leitor:** registrar nome, CPF/matrícula e e-mail.
+- **RF02 – Cadastrar leitor:** registrar nome, CPF e e-mail, com validação do CPF (dígitos verificadores, único no cadastro) e do formato do e-mail.
 - **RF03 – Consultar acervo:** buscar livros por título, autor ou ISBN, exibindo a disponibilidade.
 - **RF04 – Registrar empréstimo:** emprestar um exemplar disponível a um leitor, com data prevista de devolução.
 - **RF05 – Registrar devolução:** dar baixa no empréstimo e calcular multa por atraso, quando houver.
