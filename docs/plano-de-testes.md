@@ -104,7 +104,7 @@ Garantir que o Sistema de Biblioteca cumpre os requisitos funcionais (RF01 a RF0
 
 | Integrante | Papel | Responsabilidades |
 |------------|-------|-------------------|
-| Heitor Della Barba Westphal | Líder de equipe | Organização, revisão dos PRs, cadastro de livro |
+| Heitor Della Barba Westphal | Líder de equipe | Organização, revisão dos PRs, cadastro de livro, teste do fluxo completo pelo menu |
 | João Víctor Muniz da Silva | Desenvolvedor | Cadastro de leitor |
 | Ian Santiago Silveira | Desenvolvedor | Consulta ao acervo e menu da aplicação |
 | João Gabriel Weber dos Santos Verona | Testador | Empréstimo e testes de integração do fluxo principal |

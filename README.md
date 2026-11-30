@@ -23,7 +23,7 @@ Cada integrante implementa e testa a sua funcionalidade e faz os commits com a p
 
 | Aluno | Funcionalidade | Testes unitários |
 |-------|----------------|------------------|
-| Heitor Della Barba Westphal | RF01 – Cadastrar livro (RN01) | [IsbnTest](src/test/java/br/unisul/a3/biblioteca/dominio/IsbnTest.java), [LivroTest](src/test/java/br/unisul/a3/biblioteca/dominio/LivroTest.java), [LivroRepositorioTest](src/test/java/br/unisul/a3/biblioteca/repositorio/LivroRepositorioTest.java), [LivroServiceTest](src/test/java/br/unisul/a3/biblioteca/servico/LivroServiceTest.java) |
+| Heitor Della Barba Westphal | RF01 – Cadastrar livro (RN01) + teste do fluxo completo | [IsbnTest](src/test/java/br/unisul/a3/biblioteca/dominio/IsbnTest.java), [LivroTest](src/test/java/br/unisul/a3/biblioteca/dominio/LivroTest.java), [LivroRepositorioTest](src/test/java/br/unisul/a3/biblioteca/repositorio/LivroRepositorioTest.java), [LivroServiceTest](src/test/java/br/unisul/a3/biblioteca/servico/LivroServiceTest.java), [AppFluxoCompletoTest](src/test/java/br/unisul/a3/biblioteca/AppFluxoCompletoTest.java) (fluxo completo pelo menu) |
 | João Víctor Muniz da Silva | RF02 – Cadastrar leitor | [CpfTest](src/test/java/br/unisul/a3/biblioteca/dominio/CpfTest.java), [EmailTest](src/test/java/br/unisul/a3/biblioteca/dominio/EmailTest.java), [LeitorTest](src/test/java/br/unisul/a3/biblioteca/dominio/LeitorTest.java), [LeitorRepositorioTest](src/test/java/br/unisul/a3/biblioteca/repositorio/LeitorRepositorioTest.java), [LeitorServiceTest](src/test/java/br/unisul/a3/biblioteca/servico/LeitorServiceTest.java)|
 | Ian Santiago Silveira | RF03 – Consultar acervo + menu da aplicação | [ConsultaAcervoServiceTest](src/test/java/br/unisul/a3/biblioteca/servico/ConsultaAcervoServiceTest.java), [AppTest](src/test/java/br/unisul/a3/biblioteca/AppTest.java) |
 | João Gabriel Weber dos Santos Verona | RF04 – Registrar empréstimo (RN02 a RN05) | [LivroTest](src/test/java/br/unisul/a3/biblioteca/dominio/LivroTest.java), [EmprestimoTest](src/test/java/br/unisul/a3/biblioteca/dominio/EmprestimoTest.java), [EmprestimoRepositorioTest](src/test/java/br/unisul/a3/biblioteca/repositorio/EmprestimoRepositorioTest.java), [EmprestimoServiceTest](src/test/java/br/unisul/a3/biblioteca/servico/EmprestimoServiceTest.java), [EmprestimoIntegracaoTest](src/test/java/br/unisul/a3/biblioteca/servico/EmprestimoIntegracaoTest.java) |
@@ -107,7 +107,7 @@ Todos os testes de recusa conferem também que **nada foi alterado pela metade**
 | Devolução: disponibilidade +1 | [`DevolucaoServiceTest.deveDevolverEmprestimoEAumentarDisponibilidade`](src/test/java/br/unisul/a3/biblioteca/servico/DevolucaoServiceTest.java) |
 | Integração: cadastrar livro e leitor → emprestar → consultar disponibilidade | [`EmprestimoIntegracaoTest.deveCadastrarLivroELeitorEmprestarEConsultarDisponibilidade`](src/test/java/br/unisul/a3/biblioteca/servico/EmprestimoIntegracaoTest.java) |
 | Integração: atraso bloqueia empréstimo, devolução com multa libera | [`DevolucaoIntegracaoTest.deveBloquearEmprestimoPorAtrasoELiberarAposDevolucaoComMulta`](src/test/java/br/unisul/a3/biblioteca/servico/DevolucaoIntegracaoTest.java) |
-| Fluxo completo pelo menu | `AppFluxoCompletoTest` (issue #25) |
+| Fluxo completo pelo menu: cadastro → empréstimo → recusa sem alterar a disponibilidade → devolução | [`AppFluxoCompletoTest`](src/test/java/br/unisul/a3/biblioteca/AppFluxoCompletoTest.java) |
 
 ## Como executar
 
@@ -131,7 +131,7 @@ A aplicação apresenta um menu de console:
 0 - Sair
 ```
 
-As opções 4 a 7 estão sendo ligadas ao menu nas issues #21 a #24. As regras já estão implementadas e testadas nos serviços.
+Cada opção do menu tem testes no `AppTest`, e o fluxo completo da demonstração é testado no `AppFluxoCompletoTest`.
 
 ### Roteiro de demonstração
 
