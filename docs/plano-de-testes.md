@@ -56,7 +56,7 @@ Garantir que o Sistema de Biblioteca cumpre os requisitos funcionais (RF01 a RF0
 | Regressão | Garantir que nada que funcionava quebrou | Toda a bateria roda em cada push e pull request | GitHub Actions |
 | Análise estática | Segurança, confiabilidade, manutenibilidade, duplicação, complexidade | Análise a cada push/PR com quality gate obrigatório | SonarCloud |
 
-**Falta de documentação/conhecimento:** as regras de negócio são escritas no README antes do código, e cada regra tem pelo menos um teste com o mesmo identificador (ex.: RN03). Assim o teste também serve de documentação. Quando uma regra mudar, primeiro é atualizado o README e os critérios de aceitação, depois o teste.
+**Falta de documentação/conhecimento:** as regras de negócio são escritas no README antes do código, com critérios de aceitação no formato "Dado/Quando/Então". Cada critério está ligado ao teste que o comprova na [tabela de rastreabilidade do README](../README.md#rastreabilidade-critério-de-aceitação--teste-automatizado), e os nomes dos testes descrevem o comportamento esperado (ex.: `deveRecusarQuandoLeitorJaPossuiTresEmprestimosAtivos`). Assim o teste também serve de documentação. Quando uma regra mudar, primeiro é atualizado o README e os critérios de aceitação, depois o teste.
 
 ## 2.5 Ambiente de teste
 
@@ -88,15 +88,17 @@ Garantir que o Sistema de Biblioteca cumpre os requisitos funcionais (RF01 a RF0
 
 ## 2.8 Cronograma
 
-| Período | Atividade | Marco |
-|---------|-----------|-------|
-| 05/10 | Estrutura do projeto, CI, requisitos | Repositório publicado |
-| até 31/10 | Cadastros de livro e leitor, consulta, SonarCloud configurado | Primeira análise do quality gate |
-| até 07/11 | Empréstimo e devolução com testes | Fluxo principal completo (issue #1) |
-| até 14/11 | Testes de integração do fluxo, correção dos problemas do SonarCloud | Quality gate aprovado (issue #2) |
-| até 21/11 | Menu de console, revisão da cobertura, relatório | Cobertura ≥ 75% e todas as issues fechadas |
-| até 29/11 | Relatório final e slides | Entrega no Ulife |
-| 30/11 | Apresentação | — |
+| Período previsto | Atividade | Marco | Realizado |
+|------------------|-----------|-------|-----------|
+| 05/10 | Estrutura do projeto, CI, requisitos | Repositório publicado | 05/10 (PR #3, cadastro de livro, em 26/10) |
+| até 31/10 | Cadastros de livro e leitor, consulta, SonarCloud configurado | Primeira análise do quality gate | 26/10 (primeira análise) |
+| até 07/11 | Empréstimo e devolução com testes | Fluxo principal completo (issue #1) | 23/11 (PRs #18 e #19) |
+| até 14/11 | Testes de integração do fluxo, correção dos problemas do SonarCloud | Quality gate aprovado (issue #2) | 09/11 (PRs #11 e #12, issue #2 fechada) |
+| até 21/11 | Menu de console, revisão da cobertura, relatório | Cobertura ≥ 75% e todas as issues fechadas | 23/11 a 30/11 (PRs #17 e #27 a #31) |
+| até 29/11 | Relatório final e slides | Entrega no Ulife | 29/11 |
+| 30/11 e 03/12 | Apresentação em aula e na ExpoTechArq | — | — |
+
+**Desvio do cronograma:** o empréstimo e a devolução atrasaram cerca de duas semanas, porque dependiam do cadastro de leitor e eram feitos em paralelo. O quality gate na CI evitou que esse atraso virasse dívida técnica: cada PR atrasado ainda precisou passar nos mesmos critérios.
 
 **Dependências:** o empréstimo depende dos cadastros de livro e leitor; a devolução depende do empréstimo; o quality gate depende da configuração do SonarCloud.
 
@@ -123,18 +125,31 @@ Os testes são considerados bem-sucedidos quando:
 4. todas as **issues** do repositório estão resolvidas;
 5. cada critério de aceitação do fluxo principal (README) tem um teste automatizado correspondente.
 
+**Resultado final (versão `f2c8c68`, 30/11/2026):**
+
+| Critério | Resultado |
+|----------|-----------|
+| Testes automatizados passando no CI | ✅ 205 testes, 0 falhas ([execução 46407019262](https://github.com/HeitorWestphal/A3GestaoEQualidadeDeSoftware/actions/runs/46407019262)) |
+| Cobertura de linhas ≥ 75% | ✅ **99,4%** no SonarCloud |
+| Quality gate aprovado | ✅ Aprovado; notas A em confiabilidade, segurança e manutenibilidade; 0 bugs, 0 vulnerabilidades, 0 code smells, 0% de duplicação |
+| Todas as issues resolvidas | ✅ Nenhuma issue aberta |
+| Critérios de aceitação com teste | ✅ Todos ligados a um teste na tabela de rastreabilidade do README |
+
 ## 2.11 Gestão de defeitos
 
 1. Defeito encontrado (por teste, SonarCloud, colega ou professor) → **issue no GitHub** com descrição, passos para reproduzir, resultado esperado e obtido.
-2. A issue é atribuída a um integrante e marcada com rótulo (`bug`, `qualidade`, `professor`).
+2. A issue é atribuída a um integrante e marcada com rótulo (`funcionalidade` para tarefas, `bug` para defeitos). As issues do professor (#1 e #2) servem de guia para as prioridades.
 3. A correção é feita numa branch, com um **teste que reproduz o defeito**, e enviada por pull request que cita a issue (`Closes #N`).
 4. O CI precisa passar (testes e quality gate) antes do merge. O merge fecha a issue automaticamente.
+
+**Resultado:** 12 issues e 19 pull requests no total, com **todas as issues fechadas**. Exemplos de defeitos encontrados e corrigidos por esse processo estão em [qualidade.md](qualidade.md#problemas-encontrados-e-correções), como os testes que não verificavam nada (S5863, S5845) e o PR #17 barrado pelo quality gate por cobertura insuficiente.
 
 ## 2.12 Relatórios e métricas
 
 - **Funcionalidades e testes:** tabela no [README](../README.md#divisão-das-funcionalidades).
 - **Cobertura:** relatório JaCoCo (artefato `relatorio-jacoco` de cada execução do CI).
 - **Análise estática:** resumo de cada execução do job do SonarCloud (gate, cobertura, bugs, vulnerabilidades, code smells, duplicações, complexidade) e histórico com problemas e correções em [qualidade.md](qualidade.md).
+- **Evolução:** da primeira análise (confiabilidade **D**, 2 bugs, 291 linhas, 43 testes) até a versão final (todas as notas **A**, 0 problemas, 1.146 linhas, 205 testes), na tabela "Antes e depois" de [qualidade.md](qualidade.md#antes-e-depois-do-quality-gate).
 
 ## 2.13 Controle de versão
 
