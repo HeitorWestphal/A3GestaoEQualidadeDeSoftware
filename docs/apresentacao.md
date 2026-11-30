@@ -30,7 +30,7 @@ Tempo total de **10 minutos** (variação de 2 min). Todos falam e **todos demon
 Tempo de fala por integrante, sem contar a abertura: Ian 2:50; João Gabriel 1:30; Bruno 1:20; João Pedro 1:25; Heitor 1:00; João Víctor 1:00.
 
 ### 1. Capa e identificação — todos (0:40)
-Título "Sistema de Biblioteca: plano e execução de testes com integração contínua e análise estática", UNISUL, prof. Jorge Werner. Cada um diz **nome, semestre e curso**, na ordem da tabela.
+Título "Sistema de Biblioteca: plano e execução de testes com integração contínua e análise estática", UNISUL, prof. Jorge Werner. Cada um diz **nome, semestre e curso**, na ordem da tabela: “Fulano, 6º semestre de Ciência da Computação”.
 
 ### 2. Sumário e problema atendido — Ian (0:30)
 - Mostrar os tópicos da apresentação.
