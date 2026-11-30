@@ -7,6 +7,7 @@
 **Capa / folha de rosto**
 
 - UNIVERSIDADE DO SUL DE SANTA CATARINA – UNISUL
+- Curso: Ciência da Computação, 6º semestre
 - Unidade Curricular: Gestão e Qualidade de Software. Professor: Jorge Werner
 - Integrantes:
   - Heitor Della Barba Westphal (RA 1072410915)
@@ -16,7 +17,7 @@
   - Bruno Hudson Siebert Costa (RA 1072419878)
   - João Pedro Nobile dos Santos (RA 1072411014)
 - Título: **SISTEMA DE BIBLIOTECA: PLANO E EXECUÇÃO DE TESTES COM INTEGRAÇÃO CONTÍNUA E ANÁLISE ESTÁTICA**
-- Cidade, 2026
+- [Cidade], 2026
 
 **Sumário:** gerado automaticamente no modelo.
 
